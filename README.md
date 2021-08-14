@@ -36,11 +36,11 @@ T. Ozaki (Univ. of Tokyo),
             T. Iitaka (RIKEN),<br>
             P.-H. Chang (George Mason Univ.),
             A. Terasawa (Tokyo Tech),
-            Y. Gohda (Tokyo Tech),
+            Y. Gohda (Tokyo Tech),<br>
             H. Weng (CAS),
             Y. Shiihara (Toyota Tech. Inst.),
             M. Toyoda (Tokyo Tech),
-            Y. Okuno (FUJIFILM),<br>
+            Y. Okuno (FUJIFILM),
             R. Perez (UAM),
             P.P. Bell (UAM),
             M. Ellner (UAM),
