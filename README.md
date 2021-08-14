@@ -4,8 +4,8 @@
 <tr>
 <td>
   OpenMX (Open source package for Material eXplorer) is a software package for nano-scale material<br>
-  simulations based on density functional theories (DFT).
-  The repository will be used as a platform to develop OpenMX cooperatively among developers. <br>
+  simulations based on density functional theories (DFT).<br><br>
+  The repository will be used as a platform to develop OpenMX cooperatively among developers. <br><br>
   Official website: http://www.openmx-square.org/
 </td>
 <td><img src="http://www.openmx-square.org/OpenMX_LOGO_S.PNG"></td>
