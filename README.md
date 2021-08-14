@@ -40,7 +40,7 @@ T. Ozaki (Univ. of Tokyo),
             H. Weng (CAS),
             Y. Shiihara (Toyota Tech. Inst.),
             M. Toyoda (Tokyo Tech),
-            Y. Okuno (FUJIFILM),
+            Y. Okuno (FUJIFILM),<br>
             R. Perez (UAM),
             P.P. Bell (UAM),
             M. Ellner (UAM),
