@@ -53,4 +53,4 @@ T. Ozaki (Univ. of Tokyo),
             Y.-T. Lee (Academia Sinica),
             M. Fukuda (Univ. of Tokyo),
             S. Ryee (KAIST),
-            K. Terakura (NIMS)
+            K. Terakura (AIST)
