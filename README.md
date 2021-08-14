@@ -40,15 +40,15 @@ T. Ozaki (Univ. of Tokyo),
             H. Weng (CAS),
             Y. Shiihara (Toyota Tech. Inst.),
             M. Toyoda (Tokyo Tech),
-            Y. Okuno (FUJIFILM),
+            Y. Okuno (FUJIFILM),<br>
             R. Perez (UAM),
             P.P. Bell (UAM),
             M. Ellner (UAM),
-            Yang Xiao (NUAA),
+            Yang Xiao (NUAA),<br>
             A.M. Ito (NIFS),
             M. Otani (AIST),
             M. Kawamura (Univ. of Tokyo),
-            K. Yoshimi (Univ. of Tokyo),
+            K. Yoshimi (Univ. of Tokyo),<br>
             C.-C. Lee (Univ. of Tokyo),
             Y.-T. Lee (Univ. of Tokyo),
             M. Fukuda (Univ. of Tokyo),
