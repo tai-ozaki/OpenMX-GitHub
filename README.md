@@ -33,8 +33,8 @@ T. Ozaki (Univ. of Tokyo),
             T.V.T Duy (AISIN SEIKI),<br>
             M. Miyata (JAIST),
             G. Jiang (Wuhan Univ. of Sci. and Tech.),
-            T. Iitaka (RIKEN),
-            P.-H. Chang (George Mason Univ.),<br>
+            T. Iitaka (RIKEN),<br>
+            P.-H. Chang (George Mason Univ.),
             A. Terasawa (Tokyo Tech),
             Y. Gohda (Tokyo Tech),
             H. Weng (CAS),
