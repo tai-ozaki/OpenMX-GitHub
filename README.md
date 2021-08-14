@@ -1,5 +1,12 @@
 # OpenMX: Open source package for Material eXplorer
 
+<table border="0">
+<tr>
+<td><img src="http://www.openmx-square.org/OpenMX_LOGO_S.PNG"></td>
+<td><img src="http://www.openmx-square.org/OpenMX_LOGO_S.PNG"></td>
+</tr>
+</table>
+
 The repository will be used as a platform to develop OpenMX cooperatively among developers. 
 ![](http://www.openmx-square.org/OpenMX_LOGO_S.PNG)
 Official website: http://www.openmx-square.org/
