@@ -49,8 +49,8 @@ T. Ozaki (Univ. of Tokyo),
             M. Otani (AIST),
             M. Kawamura (Univ. of Tokyo),
             K. Yoshimi (Univ. of Tokyo),
-            C.-C. Lee (Univ. of Tokyo),<br>
-            Y.-T. Lee (Univ. of Tokyo),
+            C.-C. Lee (Tangkam Univ.),<br>
+            Y.-T. Lee (Academia Sinica),
             M. Fukuda (Univ. of Tokyo),
             S. Ryee (KAIST),
             K. Terakura (NIMS)
