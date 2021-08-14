@@ -17,40 +17,40 @@ OpenMX (Open source package for Material eXplorer) is a software package for nan
 # Contributors
 
 T. Ozaki (Univ. of Tokyo),
- H. Kino (NIMS),
-            J. Yu (SNU),
-            M.J. Han (KAIST),
-            M. Ohfuchi (Fujitsu Labs.),<br>
-            F. Ishii (Kanazawa Univ.),
-            K. Sawada (RIKEN),
-            Y. Kubota (Kanazawa Univ.),
-            Y.P. Mizuta (Osaka Univ.),<br>
-            H. Kotaka (Kyoto Univ.),
-            N. Yamaguchi (Kanazawa Univ.),
-            H. Sawahata (Kanazawa Univ.),<br>
-            T.B. Prayitno (Univ. Negeri Jakarta),
-            T. Ohwaki (Fujimi Incorporated),
-            T.V.T Duy (AISIN SEIKI),<br>
-            M. Miyata (JAIST),
-            G. Jiang (Wuhan Univ. of Sci. and Tech.),
-            T. Iitaka (RIKEN),<br>
-            P.-H. Chang (George Mason Univ.),
-            A. Terasawa (Tokyo Tech),
-            Y. Gohda (Tokyo Tech),<br>
-            H. Weng (CAS),
-            Y. Shiihara (Toyota Tech. Inst.),
-            M. Toyoda (Tokyo Tech),
-            Y. Okuno (FUJIFILM),<br>
-            R. Perez (UAM),
-            P.P. Bell (UAM),
-            M. Ellner (UAM),
-            Yang Xiao (NUAA),
-            A.M. Ito (NIFS),<br>
-            M. Otani (AIST),
-            M. Kawamura (Univ. of Tokyo),
-            K. Yoshimi (Univ. of Tokyo),
-            C.-C. Lee (Tangkam Univ.),<br>
-            Y.-T. Lee (Academia Sinica),
-            M. Fukuda (Univ. of Tokyo),
-            S. Ryee (KAIST),
-            K. Terakura (AIST)
+H. Kino (NIMS),
+J. Yu (SNU),
+M.J. Han (KAIST),
+M. Ohfuchi (Fujitsu Labs.),<br>
+F. Ishii (Kanazawa Univ.),
+K. Sawada (RIKEN),
+Y. Kubota (Kanazawa Univ.),
+Y.P. Mizuta (Osaka Univ.),<br>
+H. Kotaka (Kyoto Univ.),
+N. Yamaguchi (Kanazawa Univ.),
+H. Sawahata (Kanazawa Univ.),<br>
+T.B. Prayitno (Univ. Negeri Jakarta),
+T. Ohwaki (Fujimi Incorporated),
+T.V.T Duy (AISIN SEIKI),<br>
+M. Miyata (JAIST),
+G. Jiang (Wuhan Univ. of Sci. and Tech.),
+T. Iitaka (RIKEN),<br>
+P.-H. Chang (George Mason Univ.),
+A. Terasawa (Tokyo Tech),
+Y. Gohda (Tokyo Tech),<br>
+H. Weng (CAS),
+Y. Shiihara (Toyota Tech. Inst.),
+M. Toyoda (Tokyo Tech),
+Y. Okuno (FUJIFILM),<br>
+R. Perez (UAM),
+P.P. Bell (UAM),
+M. Ellner (UAM),
+Yang Xiao (NUAA),
+A.M. Ito (NIFS),<br>
+M. Otani (AIST),
+M. Kawamura (Univ. of Tokyo),
+K. Yoshimi (Univ. of Tokyo),
+C.-C. Lee (Tangkam Univ.),<br>
+Y.-T. Lee (Academia Sinica),
+M. Fukuda (Univ. of Tokyo),
+S. Ryee (KAIST),
+K. Terakura (AIST)
