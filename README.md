@@ -17,16 +17,16 @@ OpenMX (Open source package for Material eXplorer) is a software package for nan
 # Contributors
 
 T. Ozaki (Univ. of Tokyo),
-            H. Kino (NIMS),
+ H. Kino (NIMS),
             J. Yu (SNU),
             M.J. Han (KAIST),
-            M. Ohfuchi (Fujitsu Labs.),
+            M. Ohfuchi (Fujitsu Labs.),<br>
             F. Ishii (Kanazawa Univ.),
             K. Sawada (RIKEN),
             Y. Kubota (Kanazawa Univ.),
             Y.P. Mizuta (Osaka Univ.),
             H. Kotaka (Kyoto Univ.),
-            N. Yamaguchi (Kanazawa Univ.),
+            N. Yamaguchi (Kanazawa Univ.),<br>
             H. Sawahata (Kanazawa Univ.),
             T.B. Prayitno (Univ. Negeri Jakarta),
             T. Ohwaki (NISSAN ARC),
