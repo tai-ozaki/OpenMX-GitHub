@@ -3,7 +3,7 @@
 <table style="border:none;">
 <tr>
 <td>
-  The repository will be used as a platform to develop OpenMX cooperatively among developers. 
+  The repository will be used as a platform to develop OpenMX cooperatively among developers. <br>
   Official website: http://www.openmx-square.org/
 </td>
 <td><img src="http://www.openmx-square.org/OpenMX_LOGO_S.PNG"></td>
