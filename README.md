@@ -44,12 +44,12 @@ T. Ozaki (Univ. of Tokyo),
             R. Perez (UAM),
             P.P. Bell (UAM),
             M. Ellner (UAM),
-            Yang Xiao (NUAA),<br>
-            A.M. Ito (NIFS),
+            Yang Xiao (NUAA),
+            A.M. Ito (NIFS),<br>
             M. Otani (AIST),
             M. Kawamura (Univ. of Tokyo),
-            K. Yoshimi (Univ. of Tokyo),<br>
-            C.-C. Lee (Univ. of Tokyo),
+            K. Yoshimi (Univ. of Tokyo),
+            C.-C. Lee (Univ. of Tokyo),<br>
             Y.-T. Lee (Univ. of Tokyo),
             M. Fukuda (Univ. of Tokyo),
             S. Ryee (KAIST),
