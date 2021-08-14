@@ -11,7 +11,7 @@
   the GNU General Public Licence (GPL).
 
   OpenMX is based on 
-
+   
    *  Local density and generalized gradient approximation (LDA, LSDA, GGA)
       to the exchange-corellation term
    *  Norm-conserving pseudo potentials
@@ -523,7 +523,6 @@ int main(int argc, char *argv[])
   ****************************************************/
 
   init_alloc_first();
-
   CompTime[myid][1] = readfile(argv);
   MPI_Barrier(MPI_COMM_WORLD1);
 
