@@ -1,6 +1,6 @@
 # OpenMX: Open source package for Material eXplorer
 
-<table>
+<table style=”border:none;”>
 <tr>
 <td>
   The repository will be used as a platform to develop OpenMX cooperatively among developers. 
