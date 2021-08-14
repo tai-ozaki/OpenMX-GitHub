@@ -27,11 +27,11 @@ T. Ozaki (Univ. of Tokyo),
             Y.P. Mizuta (Osaka Univ.),<br>
             H. Kotaka (Kyoto Univ.),
             N. Yamaguchi (Kanazawa Univ.),
-            H. Sawahata (Kanazawa Univ.),
-            T.B. Prayitno (Univ. Negeri Jakarta),<br>
+            H. Sawahata (Kanazawa Univ.),<br>
+            T.B. Prayitno (Univ. Negeri Jakarta),
             T. Ohwaki (NISSAN ARC),
             T.V.T Duy (AISIN SEIKI),
-            M. Miyata (JAIST),
+            M. Miyata (JAIST),<br>
             G. Jiang (Wuhan Univ. of Sci. and Tech.),
             T. Iitaka (RIKEN),
             P.-H. Chang (George Mason Univ.),
