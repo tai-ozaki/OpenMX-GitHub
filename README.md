@@ -29,13 +29,13 @@ T. Ozaki (Univ. of Tokyo),
             N. Yamaguchi (Kanazawa Univ.),
             H. Sawahata (Kanazawa Univ.),<br>
             T.B. Prayitno (Univ. Negeri Jakarta),
-            T. Ohwaki (NISSAN ARC),
+            T. Ohwaki (Fujimi Incorporated),
             T.V.T Duy (AISIN SEIKI),
             M. Miyata (JAIST),<br>
             G. Jiang (Wuhan Univ. of Sci. and Tech.),
             T. Iitaka (RIKEN),
             P.-H. Chang (George Mason Univ.),
-            A. Terasawa (Tokyo Tech),
+            A. Terasawa (Tokyo Tech),<br>
             Y. Gohda (Tokyo Tech),
             H. Weng (CAS),
             Y. Shiihara (Toyota Tech. Inst.),
