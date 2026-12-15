@@ -9,12 +9,19 @@
 /openmx4.0/work/**/*.df_re
 /openmx4.0/work/**/*.df_im
 
-# Local builds and the methane example
-/openmx4.0/source/*.o
-/openmx4.0/source/*.mod
-/openmx4.0/source/*.dbg
+# Editor backups and compiler output
+*~
+*.o
+*.mod
+
+# OpenMX executables
+/openmx3.9/source3.9/openmx
+/openmx3.9/source3.9-dev/openmx
 /openmx4.0/source/openmx
 /openmx4.0/work/openmx
+
+# Local debug files and the methane example
+/openmx4.0/source/*.dbg
 /openmx4.0/work/met.*
 /openmx4.0/work/met_rst/
 
