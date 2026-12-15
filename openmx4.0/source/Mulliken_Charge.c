@@ -480,26 +480,6 @@ double Mulliken_Charge( char *mode )
   MPI_Bcast(&Total_Mul_dn, 1, MPI_DOUBLE, Host_ID, mpi_comm_level1);
   MPI_Bcast(&Total_Mul, 1, MPI_DOUBLE, Host_ID, mpi_comm_level1);
 
-  /* find Cluster_HOMO */
-
-  double geta=1.0e-3;
-
-  if ( 0.05<(Total_Mul_up-(int)(Total_Mul_up+geta)) ){
-    Cluster_HOMO[0] = (int)(Total_Mul_up+geta) + 1;
-  }
-  else{
-    Cluster_HOMO[0] = (int)(Total_Mul_up+geta);
-  } 
-
-  if ( 0.05<(Total_Mul_dn-(int)(Total_Mul_dn+geta)) ){
-    Cluster_HOMO[1] = (int)(Total_Mul_dn+geta) + 1;
-  }
-  else{
-    Cluster_HOMO[1] = (int)(Total_Mul_dn+geta);
-  } 
-
-  //printf("Total_Mul_up=%18.15f Total_Mul_dn=%18.15f  Cluster_HOMO %2d %2d\n",Total_Mul_up,Total_Mul_dn,Cluster_HOMO[0],Cluster_HOMO[1]);
-
   /********************************************************
     check the stability of the eigenvalue solver 
     by looking the total number of electrons. 

@@ -186,7 +186,7 @@ static double Band_DFT_DosoutGauss_Col(
   n = 0;
   for (i=1; i<=atomnum; i++){
     wanA  = WhatSpecies[i];
-    n  += Spe_Total_CNO[wanA];
+    n += Spe_Total_CNO[wanA];
   }
 
   /****************************************************
@@ -1213,7 +1213,7 @@ static double Band_DFT_DosoutGauss_Col(
       if ((fp=fopen(file_fermi,"w")) != NULL){
 
 	fprintf(fp,"BEGIN_INFO\n");
-	fprintf(fp,"Fermi Energy: %15.12f\n",ChemP);
+	fprintf(fp,"Fermi Energy: %15.12f\n",ChemP*eV2Hartree);
 	fprintf(fp,"END_INFO\n\n");
 
 	fprintf(fp,"BEGIN_BLOCK_BANDGRID_3D\n");
@@ -1223,9 +1223,9 @@ static double Band_DFT_DosoutGauss_Col(
 	fprintf(fp,"%d %d %d\n",knum_i+1,knum_j+1,knum_k+1);
 
 	fprintf(fp,"0.0 0.0 0.0\n");
-	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[1][1],rtv[1][2],rtv[1][3]);
-	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[2][1],rtv[2][2],rtv[2][3]);
-	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[3][1],rtv[3][2],rtv[3][3]);
+	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[1][1]/BohrR,rtv[1][2]/BohrR,rtv[1][3]/BohrR);
+	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[2][1]/BohrR,rtv[2][2]/BohrR,rtv[2][3]/BohrR);
+	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[3][1]/BohrR,rtv[3][2]/BohrR,rtv[3][3]/BohrR);
 
 	for (i1=1; i1<=n; i1++){ 
 
@@ -1238,7 +1238,7 @@ static double Band_DFT_DosoutGauss_Col(
 	      for (k=0; k<=knum_k; k++){
                 kk = k%knum_k;
 		kloop = TD2OD[ii][jj][kk];
-		fprintf(fp,"%10.5f ",EIGEN[spin][kloop][i1]);
+		fprintf(fp,"%10.5f ",EIGEN[spin][kloop][i1]*eV2Hartree);
 	      }
 	      fprintf(fp,"\n");
 	    }
@@ -2573,7 +2573,7 @@ static double Band_DFT_DosoutGauss_NonCol(
     if ((fp=fopen(file_fermi,"w")) != NULL){
 
       fprintf(fp,"BEGIN_INFO\n");
-      fprintf(fp,"Fermi Energy: %15.12f\n",ChemP);
+      fprintf(fp,"Fermi Energy: %15.12f\n",ChemP*eV2Hartree);
       fprintf(fp,"END_INFO\n\n");
 
       fprintf(fp,"BEGIN_BLOCK_BANDGRID_3D\n");
@@ -2583,9 +2583,9 @@ static double Band_DFT_DosoutGauss_NonCol(
       fprintf(fp,"%d %d %d\n",knum_i+1,knum_j+1,knum_k+1);
 
       fprintf(fp,"0.0 0.0 0.0\n");
-      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[1][1],rtv[1][2],rtv[1][3]);
-      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[2][1],rtv[2][2],rtv[2][3]);
-      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[3][1],rtv[3][2],rtv[3][3]);
+      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[1][1]/BohrR,rtv[1][2]/BohrR,rtv[1][3]/BohrR);
+      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[2][1]/BohrR,rtv[2][2]/BohrR,rtv[2][3]/BohrR);
+      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[3][1]/BohrR,rtv[3][2]/BohrR,rtv[3][3]/BohrR);
 
       for (i1=1; i1<=2*n; i1++){
 
@@ -2598,7 +2598,7 @@ static double Band_DFT_DosoutGauss_NonCol(
 	    for (k=0; k<=knum_k; k++){
 	      kk = k%knum_k;
 	      kloop = TD2OD[ii][jj][kk];
-	      fprintf(fp,"%10.5f ",EIGEN[kloop][i1]);
+	      fprintf(fp,"%10.5f ",EIGEN[kloop][i1]*eV2Hartree);
 	    }
 	    fprintf(fp,"\n");
 	  }
@@ -4221,22 +4221,31 @@ Finishing:
               /* Atomic projection for FermiSurfer */
 
               if (fermisurfer_output) {
+
 		if (iemin_fs[spin] <= l && l <= iemax_fs[spin]) {
+
 		  j1 = 0;
+
 		  for (GA_AN = 1; GA_AN <= atomnum; GA_AN++) {
+
 		    wanA = WhatSpecies[GA_AN];
 		    tnoA = Spe_Total_CNO[wanA];
 		    PROJ[spin][GA_AN][kloop][l - iemin_fs[spin]] = 0.0;
+
 		    for (i1 = 0; i1 < tnoA; i1++) {
+		      
 		      j1 += 1;
 		      PROJ[spin][GA_AN][kloop][l - iemin_fs[spin]] += SD[j1];
 		    }
-		  }/*for (GA_AN = 1; GA_AN <= atomnum; GA_AN++)*/
+		    
+		  } // GA_AN 
 		}
 	      }
 	    }
 	  }
+	  
           kloop += 1;
+
 	}
 
 	fclose(fp_ev); 
@@ -4373,7 +4382,7 @@ Finishing:
       if ((fp=fopen(file_fermi,"w")) != NULL){
 
 	fprintf(fp,"BEGIN_INFO\n");
-	fprintf(fp,"Fermi Energy: %15.12f\n",ChemP);
+	fprintf(fp,"Fermi Energy: %15.12f\n",ChemP*eV2Hartree);
 	fprintf(fp,"END_INFO\n\n");
 
 	fprintf(fp,"BEGIN_BLOCK_BANDGRID_3D\n");
@@ -4383,9 +4392,9 @@ Finishing:
 	fprintf(fp,"%d %d %d\n",knum_i+1,knum_j+1,knum_k+1);
 
 	fprintf(fp,"0.0 0.0 0.0\n");
-	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[1][1],rtv[1][2],rtv[1][3]);
-	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[2][1],rtv[2][2],rtv[2][3]);
-	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[3][1],rtv[3][2],rtv[3][3]);
+	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[1][1]/BohrR,rtv[1][2]/BohrR,rtv[1][3]/BohrR);
+	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[2][1]/BohrR,rtv[2][2]/BohrR,rtv[2][3]/BohrR);
+	fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[3][1]/BohrR,rtv[3][2]/BohrR,rtv[3][3]/BohrR);
 
 	for (i1=iemin_fs[spin]; i1<=iemax_fs[spin]; i1++){
 
@@ -4398,7 +4407,7 @@ Finishing:
 	      for (k=0; k<=knum_k; k++){
                 kk = k%knum_k;
 		kloop = TD2OD[ii][jj][kk];
-		fprintf(fp,"%10.5f ",EIGEN[spin][kloop][i1]);
+		fprintf(fp,"%10.5f ",EIGEN[spin][kloop][i1]*eV2Hartree);
 	      }
 	      fprintf(fp,"\n");
 	    }
@@ -4416,9 +4425,9 @@ Finishing:
       else{
         printf("Failure in saving bxsf files.\n");
       }
-      /*
-      FermiSurfer file (atomic projection)
-      */
+
+      /* FermiSurfer file (atomic projection) */
+      
       if (fermisurfer_output) {
         for (GA_AN = 1; GA_AN <= atomnum; GA_AN++) {
 
@@ -4427,26 +4436,33 @@ Finishing:
           if ((fp = fopen(file_fermi, "w")) != NULL) {
 
             fprintf(fp, "%d %d %d\n", knum_i, knum_j, knum_k);
-            fprintf(fp, "%d\n", 1);
+            fprintf(fp, "%d\n", 1);  // 0: Monkhorst-Pack, 1: (i-1)/Ni, 3: (2i-1)/(2Ni) 
             fprintf(fp, "%d\n", iemax_fs[spin] - iemin_fs[spin] + 1);
             fprintf(fp, "%e %e %e\n", rtv[1][1], rtv[1][2], rtv[1][3]);
             fprintf(fp, "%e %e %e\n", rtv[2][1], rtv[2][2], rtv[2][3]);
             fprintf(fp, "%e %e %e\n", rtv[3][1], rtv[3][2], rtv[3][3]);
 
             for (i1 = iemin_fs[spin]; i1 <= iemax_fs[spin]; i1++) {
-              for (kloop = 0; kloop < T_knum; kloop++)
+              for (kloop = 0; kloop < T_knum; kloop++){
                 fprintf(fp, "%e\n", EIGEN[spin][kloop][i1] - ChemP);
-            }/*for (i1 = iemin_fs[spin]; i1 <= iemax_fs[spin]; i1++)*/
+	      }
+            } 
+
             for (i1 = iemin_fs[spin]; i1 <= iemax_fs[spin]; i1++) {
-              for (kloop = 0; kloop < T_knum; kloop++)
+              for (kloop = 0; kloop < T_knum; kloop++){
                 fprintf(fp, "%e\n", PROJ[spin][GA_AN][kloop][i1 - iemin_fs[spin]]);
-            }/*for (i1 = iemin_fs[spin]; i1 <= iemax_fs[spin]; i1++)*/
+	      }
+            } 
+	    
             fclose(fp);
-          }/*if ((fp = fopen(file_fermi, "w")) != NULL)*/
+
+          } /* end of if ((fp = fopen(file_fermi, "w")) != NULL) */
+
           else {
             printf("Failure in saving frmsf files.\n");
           }
-        }/*for (GA_AN = 1; GA_AN <= atomnum; GA_AN++) */
+	  
+        } /* for (GA_AN = 1; GA_AN <= atomnum; GA_AN++) */
       }
 
     } /* spin */
@@ -6117,7 +6133,7 @@ Finishing:
     if ((fp=fopen(file_fermi,"w")) != NULL){
 
       fprintf(fp,"BEGIN_INFO\n");
-      fprintf(fp,"Fermi Energy: %15.12f\n",ChemP);
+      fprintf(fp,"Fermi Energy: %15.12f\n",ChemP*eV2Hartree);
       fprintf(fp,"END_INFO\n\n");
 
       fprintf(fp,"BEGIN_BLOCK_BANDGRID_3D\n");
@@ -6127,9 +6143,9 @@ Finishing:
       fprintf(fp,"%d %d %d\n",knum_i+1,knum_j+1,knum_k+1);
 
       fprintf(fp,"0.0 0.0 0.0\n");
-      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[1][1],rtv[1][2],rtv[1][3]);
-      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[2][1],rtv[2][2],rtv[2][3]);
-      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[3][1],rtv[3][2],rtv[3][3]);
+      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[1][1]/BohrR,rtv[1][2]/BohrR,rtv[1][3]/BohrR);
+      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[2][1]/BohrR,rtv[2][2]/BohrR,rtv[2][3]/BohrR);
+      fprintf(fp,"%15.10f %15.10f %15.10f\n",rtv[3][1]/BohrR,rtv[3][2]/BohrR,rtv[3][3]/BohrR);
 
       for (i1 = iemin_fs; i1 <= iemax_fs; i1++) {
 
@@ -6142,7 +6158,7 @@ Finishing:
 	    for (k=0; k<=knum_k; k++){
 	      kk = k%knum_k;
 	      kloop = TD2OD[ii][jj][kk];
-	      fprintf(fp,"%10.5f ",EIGEN[kloop][i1]);
+	      fprintf(fp,"%10.5f ",EIGEN[kloop][i1]*eV2Hartree);
 	    }
 	    fprintf(fp,"\n");
 	  }
@@ -6160,10 +6176,11 @@ Finishing:
     else{
       printf("Failure in saving bxsf files.\n");
     }
-    /*
-    FermiSurfer file (atomic projection)
-    */
+
+    /* FermiSurfer file (atomic projection) */
+    
     if (fermisurfer_output) {
+      
       for (GA_AN = 1; GA_AN <= atomnum; GA_AN++) {
 
         sprintf(file_fermi, "%s%s.FermiSurf_a%d.frmsf", filepath, filename, GA_AN);
