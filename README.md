@@ -1,22 +1,31 @@
-# OpenMX
+# OpenMX Ver. 4.0
 
-[OpenMX website](https://www.openmx-square.org/) · [Downloads and patches](https://www.openmx-square.org/download.html) · [4.0 manual](https://www.openmx-square.org/openmx_man4.0/) · [User forum](https://www.openmx-square.org/forum/patio.cgi)
+[Website](https://www.openmx-square.org/) · [Downloads](https://www.openmx-square.org/download.html) · [English manual](https://www.openmx-square.org/openmx_man4.0/) · [日本語マニュアル](https://www.openmx-square.org/openmx_man4.0jp/index.html) · [Forum](https://www.openmx-square.org/forum/patio.cgi) · [Contributors](#contributors)
 
 <a href="https://www.openmx-square.org/"><img align="right" width="128" src="https://www.openmx-square.org/OpenMX_LOGO_S.PNG" alt="OpenMX"></a>
 
-**OpenMX** (Open source package for Material eXplorer) is a density functional theory package for electronic structure calculations. It uses norm-conserving pseudopotentials and localized pseudoatomic orbitals. It supports MPI and hybrid MPI/OpenMP calculations for molecules, surfaces, interfaces and bulk materials.
+**OpenMX** (Open source package for Material eXplorer) calculates the electronic, magnetic and structural properties of materials from first principles. It combines density functional theory (DFT) with norm-conserving pseudopotentials and optimized pseudo-atomic basis functions.
 
-## Choose a version
+The same framework treats isolated molecules and clusters, solids, surfaces, interfaces, low-dimensional materials and liquids. OpenMX supports large-scale calculations with MPI and hybrid MPI/OpenMP parallelism. Applications include geometry optimization, molecular dynamics, charge transport through nanoscale junctions, and calculations of optical response and core-electron binding energies.
 
-| Version | Source | Notes |
-| --- | --- | --- |
-| 4.0 with patch 4.0.1 | [Source](openmx4.0/source/) · [Examples](openmx4.0/work/) | CPU distribution with the [May 8, 2026 patch](https://www.openmx-square.org/bugfixed/26May08/README.txt) applied. The startup banner still reads 4.0. |
-| 3.9.5 | [Historical source](openmx3.9/source3.9/) | See the [3.9 manual](https://www.openmx-square.org/openmx_man3.9/). |
-| 3.9.2 | [Historical development snapshot](openmx3.9/source3.9-dev/) | Version recorded in `openmx_common.h`. |
+**[OpenMX 4.0 source](openmx4.0/source/)** · [Example inputs](openmx4.0/work/) · [Build instructions](docs/openmx4.md)
+
+This repository contains the CPU version with [patch 4.0.1](https://www.openmx-square.org/bugfixed/26May08/README.txt) applied. The program still displays `4.0` at startup.
+
+## What's new in Ver. 4.0
+
+| Research task | New capabilities |
+| --- | --- |
+| Analyze electronic states and chemical bonds | Construct [closest Wannier functions](https://www.openmx-square.org/openmx_man4.0/s47_1_cwf.html) and resolve bonding and antibonding contributions with [COHP and COOP](https://www.openmx-square.org/openmx_man4.0/s24_cohp-coop.html). |
+| Study surfaces | Map the [regional chemical potential](https://www.openmx-square.org/openmx_man4.0/s52_rcp.html) to analyze surface electronic states. |
+| Simulate structural changes | Run NPT molecular dynamics with the [Parrinello–Rahman](https://www.openmx-square.org/openmx_man4.0/s20_6_npt-vs-pr.html) or [Wentzcovitch](https://www.openmx-square.org/openmx_man4.0/s20_7_npt-vs-wv.html) method and optimize unit cells under constraints with RFC5. |
+| Connect OpenMX to other tools | Generate inputs from CIF files with [cif2omx](https://www.openmx-square.org/openmx_man4.0/s8_3_gen-dat-files.html), calculate transport coefficients with [BoltzTraP or BoltzTraP2](https://www.openmx-square.org/openmx_man4.0/s63_boltztrap.html), and call OpenMX from external programs through the OpenMX API. |
+
+[Overview of methods and features](https://www.openmx-square.org/openmx_man4.0/s2_about-openmx.html) · [Related papers](https://www.openmx-square.org/openmx_man4.0/s3_related-papers.html)
 
 ## Run the methane example
 
-Start in the repository root. With Python 3, restore the [2019 basis functions and pseudopotentials](https://www.openmx-square.org/vps_pao2019/) from the official archive.
+The [quick start](https://www.openmx-square.org/openmx_man4.0/s1_quick-start.html) walks through a first calculation. For this repository, start at the repository root and use Python 3 to restore the [2019 basis functions and pseudopotentials](https://www.openmx-square.org/vps_pao2019/) from the official archive.
 
 ```sh
 python3 tools/restore_openmx4.py
@@ -34,47 +43,60 @@ Check `met.std` for normal termination and `met.out` for the total energy. For t
 
 [Snapshot contents, offline setup and checksums](docs/openmx4.md) · [Reporting a numerical result or proposing a change](CONTRIBUTING.md)
 
-## License
-
-OpenMX is distributed under the [GNU General Public License, version 3](LICENSE). Development began in the Ozaki group in 2000.
-
 ## Contributors
 
-T. Ozaki (Univ. of Tokyo),
-H. Kino (NIMS),
-J. Yu (SNU),
-M.J. Han (KAIST),
-M. Ohfuchi (Fujitsu Labs.),<br>
-F. Ishii (Kanazawa Univ.),
-K. Sawada (RIKEN),
-Y. Kubota (Kanazawa Univ.),
-Y.P. Mizuta (Osaka Univ.),<br>
-H. Kotaka (Kyoto Univ.),
-N. Yamaguchi (Kanazawa Univ.),
-H. Sawahata (Kanazawa Univ.),<br>
-T.B. Prayitno (Univ. Negeri Jakarta),
-T. Ohwaki (Fujimi Incorporated),
-T.V.T Duy (AISIN SEIKI),<br>
-M. Miyata (JAIST),
-G. Jiang (Wuhan Univ. of Sci. and Tech.),
-T. Iitaka (RIKEN),<br>
-P.-H. Chang (George Mason Univ.),
-A. Terasawa (Tokyo Tech),
-Y. Gohda (Tokyo Tech),<br>
-H. Weng (CAS),
-Y. Shiihara (Toyota Tech. Inst.),
-M. Toyoda (Tokyo Tech),
-Y. Okuno (FUJIFILM),<br>
-R. Perez (UAM),
-P.P. Bell (UAM),
-M. Ellner (UAM),
-Yang Xiao (NUAA),
-A.M. Ito (NIFS),<br>
-M. Otani (AIST),
-M. Kawamura (Univ. of Tokyo),
-K. Yoshimi (Univ. of Tokyo),
-C.-C. Lee (Tangkam Univ.),<br>
-Y.-T. Lee (Academia Sinica),
-M. Fukuda (Univ. of Tokyo),
-S. Ryee (KAIST),
-K. Terakura (AIST)
+The Ozaki group began developing OpenMX in 2000. The 43 contributors below are listed in the order and with the affiliations given on the cover of the [English Ver. 4.0 manual](https://www.openmx-square.org/openmx_man4.0/openmx4.0.pdf#page=1).
+
+| Contributor | Affiliation |
+| --- | --- |
+| T. Ozaki | Univ. of Tokyo |
+| H. Kino | ISM |
+| J. Yu | SNU |
+| M.J. Han | KAIST |
+| M. Ohfuchi | JST-CRDS |
+| F. Ishii | Kanazawa Univ. |
+| K. Sawada | Kanazawa Univ. |
+| Y. Kubota | Kanazawa Univ. |
+| Y.P. Mizuta | Kanazawa Univ. |
+| H. Kotaka | Matlantis Corp. |
+| N. Yamaguchi | Kanazawa Univ. |
+| H. Sawahata | Kanazawa Univ. |
+| Yaotang Zhang | Kanazawa Univ. |
+| S. Yanase | Kanazawa Univ. |
+| T.B. Prayitno | Univ. Negeri Jakarta |
+| T. Ohwaki | Fujimi Inc. |
+| T.V.T Duy | AISIN SEIKI |
+| M. Miyata | AIST |
+| G. Jiang | Wuhan Univ. of Sci.&Tech. |
+| P.-H. Chang | George Mason Univ. |
+| H. Kawai | Niigata Univ. |
+| Seokkyu An | Daiwa Securities |
+| T. Iitaka | RIKEN |
+| A. Terasawa | RIST |
+| Y. Gohda | Tokyo Science Univ. |
+| H. Weng | CAS |
+| Y. Shiihara | Toyota Tech. Inst. |
+| M. Toyoda | Shin-Etsu Chemical Co., Ltd. |
+| Y. Okuno | FUJIFILM |
+| R. Perez | UAM |
+| P.P. Bell | UAM |
+| M. Ellner | UAM |
+| Yang Xiao | NUAA |
+| A.M. Ito | NIFS |
+| M. Otani | Univ. of Tsukuba |
+| M. Kawamura | Yokohama National Univ. |
+| K. Yoshimi | Univ. of Tokyo |
+| C.-C. Lee | Tamkang Univ. |
+| Y.-T. Lee | National Taitung Univ. |
+| M. Fukuda | Univ. of Tokyo |
+| Babu Baijnath Prasad | Univ. of Tokyo |
+| S. Ryee | Univ. of Hamburg |
+| K. Terakura | AIST |
+
+## Earlier versions
+
+The [3.9.5 source](openmx3.9/source3.9/) and [3.9.2 development snapshot](openmx3.9/source3.9-dev/) remain available with the [Ver. 3.9 manual](https://www.openmx-square.org/openmx_man3.9/).
+
+## License
+
+OpenMX is distributed under the [GNU General Public License, version 3](LICENSE).
