@@ -1,0 +1,2 @@
+# Keep the published OpenMX 4.0 files byte-for-byte, including mixed line endings.
+openmx4.0/** -text

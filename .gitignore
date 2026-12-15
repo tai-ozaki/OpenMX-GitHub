@@ -1,0 +1,31 @@
+# Supplementary files from the official OpenMX 4.0 archive
+/openmx4.0/DFT_DATA19/
+/openmx4.0/source/libopenmx_api.a
+/openmx4.0/source/libopenmx_api_pic.a
+/openmx4.0/work/geoopt_example/B2C62_BFGS.dat
+/openmx4.0/work/**/*.result*
+/openmx4.0/work/**/*.out
+/openmx4.0/work/**/*.std
+/openmx4.0/work/**/*.df_re
+/openmx4.0/work/**/*.df_im
+
+# Local builds and the methane example
+/openmx4.0/source/*.o
+/openmx4.0/source/*.mod
+/openmx4.0/source/*.dbg
+/openmx4.0/source/openmx
+/openmx4.0/work/openmx
+/openmx4.0/work/met.*
+/openmx4.0/work/met_rst/
+
+# Untracked helper scripts included in the full upstream package
+/openmx4.0/work/MX_TRAP.sh
+/openmx4.0/work/MX_TRAP2.sh
+/openmx4.0/work/calc_RCP.sh
+/openmx4.0/work/dft_forOpenMXloader.py
+/openmx4.0/work/io_forOpenMXloader.py
+/openmx4.0/work/work4.0/MX_TRAP.sh
+/openmx4.0/work/work4.0/MX_TRAP2.sh
+/openmx4.0/work/work4.0/calc_RCP.sh
+/openmx4.0/work/work4.0/dft_forOpenMXloader.py
+/openmx4.0/work/work4.0/io_forOpenMXloader.py
