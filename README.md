@@ -1,20 +1,44 @@
 # OpenMX
 
-<table style=”border:none;”>
-  <td> 
-  OpenMX (Open source package for Material eXplorer) is a software package for nano-scale material simulations based on density functional theories (DFT). 
-  The repository will be used as a platform to develop OpenMX cooperatively among developers. Please also visit the official website: http://www.openmx-square.org/
-  </td> 
-  <td>
-    <p><img src="http://www.openmx-square.org/OpenMX_LOGO_S.PNG" /></p> 
-  </td>
-</table>
+[OpenMX website](https://www.openmx-square.org/) · [Downloads and patches](https://www.openmx-square.org/download.html) · [4.0 manual](https://www.openmx-square.org/openmx_man4.0/) · [User forum](https://www.openmx-square.org/forum/patio.cgi)
 
-# What is OpenMX?
+<a href="https://www.openmx-square.org/"><img align="right" width="128" src="https://www.openmx-square.org/OpenMX_LOGO_S.PNG" alt="OpenMX"></a>
 
-OpenMX (Open source package for Material eXplorer) is a software package for nano-scale material simulations based on density functional theories (DFT), norm-conserving pseudopotentials, and pseudo-atomic localized basis functions. The methods and algorithms used in OpenMX and their implementation are carefully designed for the realization of large-scale ab initio electronic structure calculations on parallel computers based on the MPI or MPI/OpenMP hybrid parallelism. The efficient implementation of DFT enables us to investigate electronic, magnetic, and geometrical structures of a wide variety of materials such as bulk materials, surfaces, interfaces, liquids, and low-dimensional materials. Systems consisting of 1000 atoms can be treated using the conventional diagonalization method if several hundreds cores on a parallel computer are used. Even ab initio electronic structure calculations for systems consisting of more than 10000 atoms are possible with the O(N) methods implemented in OpenMX if several thousands CPU cores on a parallel computer are available. Since optimized pseudopotentials and basis functions, which are well tested, are provided for many elements, users may be able to quickly start own calculations without preparing those data by themselves. Considerable functionalities have been implemented for calculations of physical properties such as magnetic, dielectric, and electric transport properties. Thus, it is expected that OpenMX can be a useful and powerful theoretical tool for nano-scale material sciences, leading to better and deeper understanding of complicated and useful materials based on quantum mechanics. The development of OpenMX has been initiated by the Ozaki group in 2000, and from then onward many developers listed in the top page of the manual have contributed for further development of the open source package. The distribution of the program package and the source codes follow the practice of the GNU General Public License version 3 (GPLv3), and they are downloadable from http://www.openmx-square.org/
+**OpenMX** (Open source package for Material eXplorer) is a density functional theory package for electronic structure calculations. It uses norm-conserving pseudopotentials and localized pseudoatomic orbitals. It supports MPI and hybrid MPI/OpenMP calculations for molecules, surfaces, interfaces and bulk materials.
 
-# Contributors
+## Choose a version
+
+| Version | Source | Notes |
+| --- | --- | --- |
+| 4.0 with patch 4.0.1 | [Source](openmx4.0/source/) · [Examples](openmx4.0/work/) | CPU distribution with the [May 8, 2026 patch](https://www.openmx-square.org/bugfixed/26May08/README.txt) applied. The startup banner still reads 4.0. |
+| 3.9.5 | [Historical source](openmx3.9/source3.9/) | See the [3.9 manual](https://www.openmx-square.org/openmx_man3.9/). |
+| 3.9.2 | [Historical development snapshot](openmx3.9/source3.9-dev/) | Version recorded in `openmx_common.h`. |
+
+## Run the methane example
+
+Start in the repository root. With Python 3, restore the [2019 basis functions and pseudopotentials](https://www.openmx-square.org/vps_pao2019/) from the official archive.
+
+```sh
+python3 tools/restore_openmx4.py
+```
+
+Configure `CC`, `FC` and `LIB` in the [makefile](openmx4.0/source/makefile) for your MPI and math libraries. The supplied settings use Intel oneAPI. See the [installation guide](https://www.openmx-square.org/openmx_man4.0/s4_1_required-libraries.html) or the [GNU compiler example](docs/openmx4.md#build-with-gnu-and-open-mpi).
+
+```sh
+make -C openmx4.0/source install
+cd openmx4.0/work
+mpirun -np 1 ./openmx Methane.dat -nt 1 > met.std
+```
+
+Check `met.std` for normal termination and `met.out` for the total energy. For this input, expect approximately **−8.033541 Hartree**. See the [test calculation](https://www.openmx-square.org/openmx_man4.0/s5_test-calc.html) for an explanation of the output.
+
+[Snapshot contents, offline setup and checksums](docs/openmx4.md) · [Reporting a numerical result or proposing a change](CONTRIBUTING.md)
+
+## License
+
+OpenMX is distributed under the [GNU General Public License, version 3](LICENSE). Development began in the Ozaki group in 2000.
+
+## Contributors
 
 T. Ozaki (Univ. of Tokyo),
 H. Kino (NIMS),
